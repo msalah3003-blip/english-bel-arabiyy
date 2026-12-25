@@ -1,0 +1,65 @@
+# second pass: the same cleaning on en/index.html and archive.html, which still carry ten ad tags
+name: clean ads en and archive
+on:
+  push:
+    paths:
+      - '.github/workflows/wf_clean2.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Write the script and run it
+        run: |
+          {
+          echo 'IyEvdXNyL2Jpbi9lbnYgcHl0aG9uMwoiIiJTdHJpcCBhZCBjb2RlIGZyb20gdGhlIHRlbiBlbmdsaXNoLWJlbC1hcmFiaXl5IHBhZ2VzIGFuZCBwdXQgdGhlIGZpcnN0LXNjcmVlbiBhbnN3ZXIgb24gdG9wLgoKV2h5OiB0aGUgY2hhbm5lbCBwYWdlIGNhcnJpZXMgNCBuYXA1ayB0YWdzIHBlciBwYWdlIHBsdXMgQWRzdGVycmEgYXRPcHRpb25zIC8KaGlnaHBlcmZvcm1hbmNlZm9ybWF0IGNvZGUu'
+          echo 'IEl0IGlzIHRoZSBwYWdlIHRoZSBjaGFubmVsIGRlc2NyaXB0aW9uIGxpbmtzIHRvLCBzbyBhZCBjb2RlCnRoZXJlIHJlYWNoZXMgZXZlcnkgdmlzaXRvciBmcm9tIHRoZSBjaGFubmVsLiBNYWluIGRlY2lkZWQgb24gMjAyNi0xMi0yNSB0byByZW1vdmUgaXQgYW5kCnRvIHB1dCB0aGUgY29udGVudCBhZ2VudCdzIGZpcnN0LXNjcmVlbiBhbnN3ZXIgYWJvdmUgdGhlIGFydGljbGUgbGlzdC4KClRv'
+          echo 'dWNoZXMgbm90aGluZyBlbHNlOiBlbi8sIHNpdGVtYXAueG1sIGFuZCBhcmNoaXZlLmh0bWwgYXJlIGxlZnQgZXhhY3RseSBhcyB0aGV5IGFyZS4KUmVmdXNlcyB0byB3cml0ZSBhIHBhZ2UgdGhhdCBzdGlsbCBjYXJyaWVzIGFuIGFkIG1hcmtlci4KIiIiCmltcG9ydCBiYXNlNjQKaW1wb3J0IG9zCmltcG9ydCByZQppbXBvcnQgc3lzCgpQQUdFUyA9IFsKICAgICJpbmRleC5odG1sIiwKICAgICJh'
+          echo 'dC1vbi1pbi10aW1lLmh0bWwiLAogICAgInNvbWUtdnMtYW55Lmh0bWwiLAogICAgIlI0Y05VWWVOR0dzLmh0bWwiLAogICAgIlN1X2h1MG16OFAwLmh0bWwiLAogICAgIjg1U2FnXzhZRm9JLmh0bWwiLAogICAgIjg3M2VoWU9QV2RVLmh0bWwiLAogICAgIjlMMkltLTloYWQ0Lmh0bWwiLAogICAgIkpiVDF0SEVqOHlrLmh0bWwiLAogICAgIkplV3I0REVGbnFzLmh0bWwiLAogICAgImVuL2luZGV4'
+          echo 'Lmh0bWwiLAogICAgImFyY2hpdmUuaHRtbCIsCl0KQURTID0gKCJuYXA1ayIsICJhdE9wdGlvbnMiLCAiaGlnaHBlcmZvcm1hbmNlZm9ybWF0IiwgImJhdXZhbC5vcmciLCAiYWJzY2xvdWQub3JnIikKQU5TV0VSID0gYmFzZTY0LmI2NGRlY29kZSgiUEdneVB0aWwyTExZcDltS0lOaXEyS2pZcjlpaklOaXEyS3JZdWRtRTJZVWcyS1haaHRpczJZVFppdGl5MllvZzJZallwOW1HMktvZzJMbllzZGlv'
+          echo 'MllyWW56d3ZhREkrQ2dvOGNEN1lwOW1FMktyWXNkaXEyWXJZcUNEWXA5bUUyWVRaaWlEWXFObUsyWWJaZ2RpNUlOaW4yWVRaaGRpbzJLcllyOWltSU5tRjJMUWcyWWZaaUNEWXF0aXgyS3JaaXRpb0lOaW4yWVRaaGRpdjJMSFlzOWlwTGlEWXA5aW8ySy9Zb3lEWXFOaW4yWVRZbzlpMTJZallwOWlxSU5pbjJZVFpoTm1LSU5tRjJMUWcyWVhaaU5pczJZallyOWlwSU5tQjJZb2cyS2ZaaE5pNTJMSFlx'
+          echo 'Tm1LT2lCUUlObUlJRllnMllnZ2RHallqQ0RaaE5pajJZYlpoOWluSU5tSDJZb2cyS2ZaaE5tRTJZb2cyS2pZcXRtQjJMSFprZG1DSU5pbzJZclpoaURaZzltRTJLZlpoU0RaaGRtQjJZZlppTm1GSU5tSTJZUFpoTmluMllVZzJZWFl0Q0RaaGRtQjJZZlppTm1GTGlEWXFOaTUySy9aaDlpbklOaW4ySzNaZ2RpNElOaW4yWVRaZzltRTJZWFlwOWlxSU5pczJZalpoeURZck5tRjJZUWcyS3pZcDltSDJM'
+          echo 'TFlxZGlNSU5tRjJMUWcyWUhaaWlEWmd0bUkyS2ZaaXRtRk9pRENxMGtnZDJGdWRPS0Fwc0s3SU5tSXdxdERZVzRnU2VLQXBzSzdJTmlqMlliWmdkaTVJTm1GMllZZzJLN1poZGl6MllyWmhpRFpnOW1FMllYWXFTRFpoTm1JMkszWXI5bUgyS2N1SU5pbzJMbllyOW1IMktjZzJLZllzOW1GMkxrZzJZUFlxdG1LMkxFZzJZTFlxTm1FSU5tRjJLY2cyS3JZcXRtRDJZVFpoZGlNSU5tSTJLZlpoTm1DMkxI'
+          echo 'WXA5aWgyS2tnMllqWXA5bUUyWVBZcXRpbjJLallxU0RZcU5pNTJLL1ppdG1IMllVdUlObUkyS2ZaaE5tQzJZallwOWk1Mks4ZzJLclppdGlzMllvZzJZSFppaURZcDltRTJLTFlydGl4Mkl3ZzJZallxdGluMks3WXJ5RFpoZG1HMllmWXB5RFlwOW1FMllUWmlpRFlxTm1LMllYWmh0aTUyWU1nMktyWmdkbUgyWVVnMktQWmlDRFlxdG1CMllmWmtkbUZJTmlvMkxNdVBDOXdQZ29LUEhBKzJLUFpnOWlx'
+          echo 'MkxFZzJLM1lwOWlzMktrZzJLallxdG1JMllMWmtkbUJJTmluMllUWmh0aW4yTE1nMktQWXNkaW8yTGs2SU5pbjJZVFlxTml2MktmWml0aXBJTmlvMktmWmhObUMyWWpZcDlpNTJLL1lqQ0RaaU5pdDJZSFl1Q0RaZzltRTJZWFlwOWlxSU5tRjJZWWcyTHJaaXRpeElOaXMyWVhaaE5pcDJJd2cyWWpZcXRpeDJLelpoZGlwSU5pbjJZVFpnOW1FMktmWmhTRFpnOW1FMllYWXFTRFlxTm1EMllUWmhkaXBJ'
+          echo 'Tm1GMllZZzJLZlpoTmk1MkxIWXFObUsySXdnMllqWXA5aXoyS3JaaHRtUjJZa2cyWVRZcmRpdklObUYyS2NnMllyWXFObUMyWWtnd3F2WXJOaW4yWWZZc3NLN0lOaTUyTFRZcDltR0lObUsyS3JaZzltRTJZVXVQQzl3UGdvS1BIQSsyWWpaZ3RpbjJMbllyOWlwSU5pbjJZVFppTm1DMktvNklOaTUyTFRZc1NEWXI5bUMyS2ZaaXRtQ0lObUQyWVFnMllyWmlObUZJTmlqMkszWXM5bUdJTm1GMllZZzJM'
+          echo 'UFlwOWk1MktyWml0bUdJTm1GMkxIWXFTRFpnZG1LSU5pbjJZVFlvOWl6MktqWmlOaTUySXdnMllUWW85bUdJTmluMllUWmhOaTYyS2tnMktqWXF0aXIyS2pZcWlEWXFOaW4yWVRZcXRtRDJMSFlwOWl4SU5tRjJMUWcyS2pZcDltRTJZWFlzTmluMllQWXNkaXBJTmluMllUWXQ5bUkyWXJaaE5pcExqd3ZjRDRLQ2p4d1B0aW4yS2pZcjlpaklObUYyWVlnMllYWXM5aXEyWWpaaVNCQk1TRFpoZGkwSU5t'
+          echo 'RjJZWWcyS2ZaaE5tRzJMWFlqQ0RaaU5pbjJMbllzZG1CSU5tRjJMUFlxdG1JMktmWmd5RFlwOW1FMktQWmlObUVMaURaaGRpMTJLL1lzU0RaaU5pbjJLM1lyeURaaGRpNTJLclpoZGl2SU5tSzJZUFpnZG1LT2lBOFlTQm9jbVZtUFNKb2RIUndjem92TDJ4bFlYSnVaVzVuYkdsemFDNWljbWwwYVhOb1kyOTFibU5wYkM1dmNtY3ZJajVDY21sMGFYTm9JRU52ZFc1amFXd2dUR1ZoY201RmJtZHNhWE5v'
+          echo 'UEM5aFB0aU1JTm1GMllqWXA5aXZJTm1GMkt6WXA5bUcyWXJZcVNEWmhkaXgyS3JZcU5pcElOaTUyWVRaaVNEWmhkaXoyS3JaaU5tSzJLZllxaUJEUlVaU0lObUkyWVhZdWRpbjJZZllweURZcDltRjJLcllyZGluMllZZzJZWFlzOWlxMllqWmlTRFpoZGlzMktmWmh0bUsySXdnMllnOFlTQm9jbVZtUFNKb2RIUndjem92TDNkM2R5NWpZVzFpY21sa1oyVmxibWRzYVhOb0xtOXlaeTlzWldGeWJtbHVa'
+          echo 'eTFsYm1kc2FYTm9MeUkrMktmWmhkaXEySzNZcDltR0lObUQyS2ZaaGRpbzJMSFppdGl2Mkt3ZzJLZlpoTml6MkxIWml0aTVQQzloUGlEWXA5bUUyWVRaaWlEWXFObUsyWUxaaU5tRTJZTWcyS3JZcU5pdjJLTWcyWVhaaGlEWW85bUcyWWZaaWlEWmhkaXoyS3JaaU5tSkxpRFlwOW1FMktmWXF0bUcyWXJaaGlEWmhkaXMyS2ZaaHRtSzJZclpodGlNSU5tSTJLZlpoTmluMktyWmh0bUsyWVlnMllYWXBO'
+          echo 'aXoyTFBZcDlpcUlOaW8yS3JZdWRtRTJaSFpoU0RZcGRtRzJLelpoTm1LMkxMWmlpRFppTmlvMktyWXJ0aXEyS2pZc2RtSExqd3ZjRDQ9IikuZGVjb2RlKCJ1dGYtOCIpCgoKZGVmIHN0cmlwX3NjcmlwdHMoaHRtbCk6CiAgICByZXR1cm4gcmUuc3ViKHIiPHNjcmlwdFxiLio/PC9zY3JpcHQ+IiwgIiIsIGh0bWwsIGZsYWdzPXJlLlMgfCByZS5JKQoKCmRlZiBkcm9wX2Jsb2NrKGh0bWwsIHBhdHRl'
+          echo 'cm4pOgogICAgb3V0LCBpID0gW10sIDAKICAgIHdoaWxlIFRydWU6CiAgICAgICAgbSA9IHJlLnNlYXJjaChwYXR0ZXJuLCBodG1sW2k6XSwgcmUuSSkKICAgICAgICBpZiBub3QgbToKICAgICAgICAgICAgb3V0LmFwcGVuZChodG1sW2k6XSkKICAgICAgICAgICAgYnJlYWsKICAgICAgICBvdXQuYXBwZW5kKGh0bWxbaTppICsgbS5zdGFydCgpXSkKICAgICAgICB0YWcgPSBtLmdyb3VwKDEpLmxv'
+          echo 'd2VyKCkKICAgICAgICBkZXB0aCwgaiwgY2xvc2VkID0gMSwgaSArIG0uZW5kKCksIEZhbHNlCiAgICAgICAgZm9yIHQgaW4gcmUuY29tcGlsZShyIjwvPyVzXGJbXj5dKj4iICUgdGFnLCByZS5JKS5maW5kaXRlcihodG1sLCBqKToKICAgICAgICAgICAgaWYgdC5ncm91cCgwKS5zdGFydHN3aXRoKCI8LyIpOgogICAgICAgICAgICAgICAgZGVwdGggLT0gMQogICAgICAgICAgICAgICAgaWYgZGVw'
+          echo 'dGggPT0gMDoKICAgICAgICAgICAgICAgICAgICBqLCBjbG9zZWQgPSB0LmVuZCgpLCBUcnVlCiAgICAgICAgICAgICAgICAgICAgYnJlYWsKICAgICAgICAgICAgZWxzZToKICAgICAgICAgICAgICAgIGRlcHRoICs9IDEKICAgICAgICBpID0gaiBpZiBjbG9zZWQgZWxzZSBsZW4oaHRtbCkKICAgIHJldHVybiAiIi5qb2luKG91dCkKCgpkZWYgbWFpbigpOgogICAgY2hhbmdlZCA9IFtdCiAgICBm'
+          echo 'b3IgcGFnZSBpbiBQQUdFUzoKICAgICAgICBpZiBub3Qgb3MucGF0aC5leGlzdHMocGFnZSk6CiAgICAgICAgICAgIHByaW50KCI6OmVycm9yOjolcyBtaXNzaW5nIGZyb20gdGhlIGNoZWNrb3V0IiAlIHBhZ2UpCiAgICAgICAgICAgIHJldHVybiAxCiAgICAgICAgaHRtbCA9IG9wZW4ocGFnZSwgZW5jb2Rpbmc9InV0Zi04IikucmVhZCgpCiAgICAgICAgYmVmb3JlID0gbGVuKGh0bWwpCiAgICAg'
+          echo 'ICAgaHRtbCA9IHN0cmlwX3NjcmlwdHMoaHRtbCkKICAgICAgICBodG1sID0gZHJvcF9ibG9jayhodG1sLCByJzwoZGl2fGlucylcYltePl0qY2xhc3M9ImFkLXNsb3RbXiJdKiJbXj5dKj4nKQogICAgICAgIGh0bWwgPSByZS5zdWIociI8IS0tLio/LS0+IiwgIiIsIGh0bWwsIGZsYWdzPXJlLlMpCiAgICAgICAgaWYgcGFnZSA9PSAiaW5kZXguaHRtbCIgYW5kICJmaXJzdHNjcmVlbiIgbm90IGlu'
+          echo 'IGh0bWw6CiAgICAgICAgICAgIG0gPSByZS5zZWFyY2gociI8aDFcYltePl0qPi4qPzwvaDE+IiwgaHRtbCwgcmUuUykKICAgICAgICAgICAgaWYgbm90IG06CiAgICAgICAgICAgICAgICBwcmludCgiOjplcnJvcjo6aW5kZXggaGFzIG5vIGgxIikKICAgICAgICAgICAgICAgIHJldHVybiAxCiAgICAgICAgICAgIGh0bWwgPSAoaHRtbFs6bS5lbmQoKV0gKyAnXG48ZGl2IGNsYXNzPSJmaXJzdHNj'
+          echo 'cmVlbiI+XG4nICsgQU5TV0VSICsgIlxuPC9kaXY+XG4iCiAgICAgICAgICAgICAgICAgICAgKyBodG1sW20uZW5kKCk6XSkKICAgICAgICAgICAgaHRtbCA9IGh0bWwucmVwbGFjZSgiPC9zdHlsZT4iLAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICIuZmlyc3RzY3JlZW57bWFyZ2luOjI2cHggMDtwYWRkaW5nOjIycHggMjBweDtib3JkZXItcmFkaXVzOjE2cHg7IgogICAgICAgICAg'
+          echo 'ICAgICAgICAgICAgICAgICAgICAgICJiYWNrZ3JvdW5kOnJnYmEoMjU1LDI1NSwyNTUsLjA1KTtib3JkZXI6MXB4IHNvbGlkIHJnYmEoMjU1LDI1NSwyNTUsLjEyKX0iCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIi5maXJzdHNjcmVlbiBoMnttYXJnaW4tdG9wOjB9PC9zdHlsZT4iLCAxKQogICAgICAgIGZvciBiYWQgaW4gQURTOgogICAgICAgICAgICBpZiBiYWQgaW4gaHRtbDoK'
+          echo 'ICAgICAgICAgICAgICAgIHByaW50KCI6OmVycm9yOjolcyBzdGlsbCBjYXJyaWVzICVzIGFmdGVyIGNsZWFuaW5nIiAlIChwYWdlLCBiYWQpKQogICAgICAgICAgICAgICAgcmV0dXJuIDEKICAgICAgICBpZiBodG1sICE9IG9wZW4ocGFnZSwgZW5jb2Rpbmc9InV0Zi04IikucmVhZCgpOgogICAgICAgICAgICBvcGVuKHBhZ2UsICJ3IiwgZW5jb2Rpbmc9InV0Zi04Iikud3JpdGUoaHRtbCkKICAg'
+          echo 'ICAgICAgICAgY2hhbmdlZC5hcHBlbmQocGFnZSkKICAgICAgICAgICAgcHJpbnQoIiVzICVkIC0+ICVkIGJ5dGVzIiAlIChwYWdlLCBiZWZvcmUsIGxlbihodG1sKSkpCiAgICAgICAgZWxzZToKICAgICAgICAgICAgcHJpbnQoIiVzIGFscmVhZHkgY2xlYW4iICUgcGFnZSkKCiAgICBmb3Iga2VlcCBpbiAoInNpdGVtYXAueG1sIiwpOgogICAgICAgIGlmIG5vdCBvcy5wYXRoLmV4aXN0cyhrZWVw'
+          echo 'KToKICAgICAgICAgICAgcHJpbnQoIjo6ZXJyb3I6OiVzIGlzIGdvbmU7IHJlZnVzaW5nIHRvIGNvbW1pdCIgJSBrZWVwKQogICAgICAgICAgICByZXR1cm4gMQogICAgICAgIHByaW50KCJrZXB0ICVzICglZCBieXRlcykiICUgKGtlZXAsIG9zLnBhdGguZ2V0c2l6ZShrZWVwKSkpCgogICAgcHJpbnQoImNoYW5nZWQgJWQgZmlsZXMiICUgbGVuKGNoYW5nZWQpKQogICAgcmV0dXJuIDAKCgppZiBf'
+          echo 'X25hbWVfXyA9PSAiX19tYWluX18iOgogICAgc3lzLmV4aXQobWFpbigpKQo='
+          } | base64 -d > /tmp/clean_eb2.py
+          python3 /tmp/clean_eb2.py
+      - name: Commit and push
+        run: |
+          set -uo pipefail
+          git config user.name "news-property"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "nothing staged"; exit 0; fi
+          git commit -m "ads: remove the nap5k and Adsterra code from en/ and archive.html"
+          for i in $(seq 1 10); do
+            git fetch -q origin main
+            if git rebase origin/main >/dev/null 2>&1; then
+              if git push origin HEAD:main; then echo "pushed on attempt $i"; git log -1 --format='%H %s'; exit 0; fi
+            else
+              git rebase --abort >/dev/null 2>&1 || true
+            fi
+            sleep 8
+          done
+          echo "::error::push failed"; exit 1
